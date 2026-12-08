@@ -1,7 +1,7 @@
 # Builds the standalone PSN master and the Demonware title server into one
 # runtime image. The compose file starts each binary as its own service.
 #
-# Build context: online/ (docker compose does this from this directory).
+# Build context: the repository root (docker compose builds from here).
 
 FROM golang:1.24-alpine AS build
 WORKDIR /src
@@ -29,7 +29,7 @@ RUN apk add --no-cache ca-certificates \
     && chown -R d3:d3 /app /data
 WORKDIR /app
 COPY --from=build --chown=d3:d3 /out/d3master /out/d3demonware /app/
-COPY --chown=d3:d3 LICENSE NOTICE /app/
+COPY --chown=d3:d3 LICENSE /app/
 USER d3
 VOLUME ["/data"]
 
